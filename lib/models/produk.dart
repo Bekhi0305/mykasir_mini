@@ -204,24 +204,47 @@ abstract class Produk {
   // }
 
 // Named wajib: persen HARUS diisi lewat nama parameternya, alasan opsional.
-  void aturDiskon({required double persen, String? alasan}) {
-    final potongan = harga * persen / 100;
-    harga -= potongan;
-    ('Diskon $persen% diterapkan${alasan != null ? ' ($alasan)' : ''}');
-  }
+//   void aturDiskon({required double persen, String? alasan}) {
+//     final potongan = harga * persen / 100;
+//     harga -= potongan;
+//     ('Diskon $persen% diterapkan${alasan != null ? ' ($alasan)' : ''}');
+//   }
 
 // Optional named dengan default value: includeDiskon boleh diabaikan.
-  String cetakStruk({bool includeDiskon = false}) {
-    final buffer = StringBuffer()
-      ..writeln('$nama ($kategori)')..writeln(
-          'Harga: Rp${harga.toStringAsFixed(0)}')..writeln(
-          'Stok tersisa: $stok');
-    return buffer.toString();
-  }
+//   String cetakStruk({bool includeDiskon = false}) {
+//     final buffer = StringBuffer()
+//       ..writeln('$nama ($kategori)')..writeln(
+//           'Harga: Rp${harga.toStringAsFixed(0)}')..writeln(
+//           'Stok tersisa: $stok');
+//     return buffer.toString();
+//   }
 // ... method tampilkanInfo, tambahStok, aturDiskon, cetakStruk dari Pertemuan 3
 // tetap ada di sini, sesuaikan referensi 'harga'/'stok' jadi getter datas.
 
   // Tidak ada isi/body — setiap subclass WAJIB menyediakan implementasinyasendiri.
   double hitungPajak();
 
+}
+
+// pertemuan 10
+import 'exceptions.dart';
+
+void kurangiStok(int jumlah) {
+  if (jumlah > _stok) {
+    throw StokTidakCukupException(
+      'Stok $nama tidak cukup (tersedia: $_stok, diminta: $jumlah)',
+    );
+  }
+  _stok -= jumlah;
+  tersedia = _stok > 0;
+}
+
+String? catatan; // tidak semua produk punya catatan
+DateTime? waktuRestockTerakhir; // null sampai produk pernah direstok
+
+void tambahStok(int jumlah, [String? catatan]) {
+  _stok += jumlah;
+  tersedia = _stok > 0;
+  waktuRestockTerakhir = DateTime.now();
+  if (catatan != null) this.catatan = catatan;
 }
